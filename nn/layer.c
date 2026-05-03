@@ -1,5 +1,6 @@
 #include "layer.h"
 #include "stdio.h"
+#include "activations.h"
 
 // n = no. of samples
 // d = no. of input features
@@ -24,6 +25,7 @@ Layer create_layer(int input_size, int output_size){
 }
 
 Matrix forward_pass(Layer *layer, Matrix *input_data){
+
     layer -> Z = product(input_data, &(layer -> W)); // dimensions: (n x h)
 
     for (int i = 0; i < layer -> Z.row; i++)
@@ -35,6 +37,6 @@ Matrix forward_pass(Layer *layer, Matrix *input_data){
         
     }
     
-    layer -> A = layer -> Z;
+    layer -> A = relu(&(layer -> Z));
     return layer -> A;
 }
